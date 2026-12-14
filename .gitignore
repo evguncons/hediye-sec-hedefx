@@ -1,0 +1,4 @@
+# Yüksek çözünürlüklü orijinaller; sitede WebP sürümleri kullanılıyor
+assets/*.png
+assets/web/*.png
+__pycache__/

@@ -40,7 +40,7 @@
 
     <style>
         :root {
-            --bg-studio: url('https://i.ibb.co/23XPxhQC/bg-studio.jpg');
+            --bg-studio: url('assets/web/bg-studio.jpg');
             --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
             --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
         }
@@ -53,6 +53,11 @@
             min-height: 100%;
             min-height: 100dvh;
             background-color: #fdebf2;
+            scrollbar-width: none; /* kaydırma açık, çubuk görünmez */
+        }
+
+        html::-webkit-scrollbar {
+            display: none;
         }
 
         body {
@@ -626,7 +631,7 @@
                 <div class="relative shrink-0 w-24 h-28 sm:w-full sm:h-[42vh] md:h-[48vh] sm:min-h-[260px] sm:max-h-[420px] flex items-center sm:items-end justify-center">
                     <div class="mascot-aura aura-pink"></div>
                     <div class="mascot-float h-full flex items-center sm:items-end justify-center relative z-10" style="--float-delay: 0s;">
-                        <img src="https://i.ibb.co/Xx6MFQMj/hedefix-box-1.png" alt="Hedefix 1. Sürpriz Kutu"
+                        <img src="assets/web/hedefix-box-1.webp" alt="Hedefix 1. Sürpriz Kutu"
                              class="mascot-img max-h-full w-auto max-w-full object-contain pointer-events-none select-none">
                     </div>
                 </div>
@@ -653,7 +658,7 @@
                 <div class="relative shrink-0 w-24 h-28 sm:w-full sm:h-[42vh] md:h-[48vh] sm:min-h-[260px] sm:max-h-[420px] flex items-center sm:items-end justify-center">
                     <div class="mascot-aura aura-violet"></div>
                     <div class="mascot-float h-full flex items-center sm:items-end justify-center relative z-10" style="--float-delay: -1.3s;">
-                        <img src="https://i.ibb.co/j9L40wsN/hedefix-box-2.png" alt="Hedefix 2. Sürpriz Kutu"
+                        <img src="assets/web/hedefix-box-2.webp" alt="Hedefix 2. Sürpriz Kutu"
                              class="mascot-img max-h-full w-auto max-w-full object-contain pointer-events-none select-none">
                     </div>
                 </div>
@@ -680,7 +685,7 @@
                 <div class="relative shrink-0 w-24 h-28 sm:w-full sm:h-[42vh] md:h-[48vh] sm:min-h-[260px] sm:max-h-[420px] flex items-center sm:items-end justify-center">
                     <div class="mascot-aura aura-gold"></div>
                     <div class="mascot-float h-full flex items-center sm:items-end justify-center relative z-10" style="--float-delay: -2.6s;">
-                        <img src="https://i.ibb.co/xSyFHwsq/hedefix-box-3.png" alt="Hedefix 3. Sürpriz Kutu"
+                        <img src="assets/web/hedefix-box-3.webp" alt="Hedefix 3. Sürpriz Kutu"
                              class="mascot-img max-h-full w-auto max-w-full object-contain pointer-events-none select-none">
                     </div>
                 </div>
@@ -704,7 +709,7 @@
     <div id="opening-overlay" class="fixed inset-0 z-40 hidden flex-col items-center justify-center bg-hedef-ink/75 backdrop-blur-md p-6">
         <div class="relative flex items-center justify-center mb-5">
             <div class="sunburst-rays"></div>
-            <img id="opening-mascot-img" src="https://i.ibb.co/Xx6MFQMj/hedefix-box-1.png" alt="Kutu Açılıyor"
+            <img id="opening-mascot-img" src="assets/web/hedefix-box-1.webp" alt="Kutu Açılıyor"
                  class="suspense-shake relative z-10 w-44 sm:w-56 md:w-64 h-auto object-contain drop-shadow-[0_24px_36px_rgba(242,46,132,0.55)] pointer-events-none">
         </div>
 
@@ -727,7 +732,7 @@
             <!-- Celebrating Hedefix (Kırpılmaması için kart içi güvenli yerleşim) -->
             <div class="relative -mt-2 sm:-mt-3 mb-1.5 flex justify-center">
                 <div class="absolute inset-0 m-auto w-28 h-28 rounded-full bg-gradient-to-tr from-pink-300/45 via-amber-200/45 to-rose-200/30 blur-2xl pointer-events-none"></div>
-                <img src="https://i.ibb.co/1wsjZd1/hedefix-win.png" alt="Hedefix Tebrik Ediyor"
+                <img src="assets/web/hedefix-win.webp" alt="Hedefix Tebrik Ediyor"
                      class="win-mascot-bounce relative z-10 w-28 sm:w-32 h-auto object-contain pointer-events-none">
             </div>
 
@@ -851,11 +856,10 @@
             ]
         };
 
-        const MASCOT_IMAGES = {
-            1: "https://i.ibb.co/Xx6MFQMj/hedefix-box-1.png",
-            2: "https://i.ibb.co/j9L40wsN/hedefix-box-2.png",
-            3: "https://i.ibb.co/xSyFHwsq/hedefix-box-3.png"
-        };
+        // Görseller kutuların kendi <img> etiketlerinden okunur (tek kaynak)
+        const MASCOT_IMAGES = Object.fromEntries(
+            [1, 2, 3].map(n => [n, document.querySelector(`#mascot-${n} .mascot-img`).src])
+        );
 
         // ============================================================
         // 2. WEB AUDIO API SES MOTORU (Harici dosya kopmasına karşı garantili)
